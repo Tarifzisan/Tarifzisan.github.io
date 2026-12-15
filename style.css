@@ -1511,3 +1511,29 @@ footer {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* -------------------- CONTACT FORM STATUS / HONEYPOT -------------------- */
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.form-status {
+    margin-top: 14px;
+    min-height: 1.4em;
+    font-size: 14px;
+}
+
+.form-status.ok  { color: var(--green); }
+.form-status.err { color: #ff5f56; }
+
+.contact-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+img { max-width: 100%; height: auto; }
