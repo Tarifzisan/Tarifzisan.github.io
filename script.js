@@ -44,3 +44,54 @@
       });
   });
 })();
+
+// CTF filter + writeup search
+(function () {
+  "use strict";
+
+  // ---- CTF achievements filter ----
+  var buttons = document.querySelectorAll(".filter-btn");
+  var items = document.querySelectorAll(".timeline-achievement");
+
+  function matches(item, filter) {
+    var rank = parseInt(item.dataset.rank, 10) || 0;
+    if (filter === "all") return true;
+    if (filter === "top100") return rank > 0 && rank <= 100;
+    return item.dataset.kind === filter;
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var filter = btn.dataset.filter;
+      buttons.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      items.forEach(function (item) {
+        item.hidden = !matches(item, filter);
+      });
+    });
+  });
+
+  // ---- Writeups search ----
+  var input = document.getElementById("writeup-search");
+  var count = document.getElementById("writeup-count");
+  var empty = document.getElementById("writeup-empty");
+  var section = document.getElementById("writeups");
+  if (!input || !section) return;
+  var cards = section.querySelectorAll(".card");
+
+  function update() {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var hit = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.hidden = !hit;
+      if (hit) shown++;
+    });
+    if (empty) empty.hidden = shown !== 0;
+    if (count) count.textContent = q ? shown + " / " + cards.length : "";
+  }
+  input.addEventListener("input", update);
+})();

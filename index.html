@@ -856,11 +856,19 @@
          OTHER ACHIEVEMENTS
     ========================= -->
 
+    <div class="filter-bar" role="group" aria-label="Filter achievements">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="top100" aria-pressed="false">Top 100</button>
+        <button type="button" class="filter-btn" data-filter="team" aria-pressed="false">Team</button>
+        <button type="button" class="filter-btn" data-filter="solo" aria-pressed="false">Solo</button>
+        <button type="button" class="filter-btn" data-filter="training" aria-pressed="false">Training</button>
+    </div>
+
     <div class="achievement-timeline">
 
 
          <!-- HACKTHEWEB CTF 2026 -->
-        <div class="timeline-achievement">
+        <div class="timeline-achievement" data-kind="solo" data-rank="38">
 
             <div class="timeline-node"></div>
 
@@ -904,7 +912,7 @@
         </div>
 
          <!-- DEADFACE CTF 2026 -->
-        <div class="timeline-achievement">
+        <div class="timeline-achievement" data-kind="team" data-rank="18">
 
             <div class="timeline-node"></div>
 
@@ -949,7 +957,7 @@
 
     
 <!-- HI CTF 2026 -->
-<div class="timeline-achievement">
+<div class="timeline-achievement" data-kind="team" data-rank="161">
 
     <div class="timeline-node"></div>
 
@@ -997,7 +1005,7 @@
 
 
         <!-- FortID CTF 2026 -->
-        <div class="timeline-achievement">
+        <div class="timeline-achievement" data-kind="team" data-rank="38">
 
             <div class="timeline-node"></div>
 
@@ -1034,7 +1042,7 @@
         </div>
 
         <!-- Securinets CTF Quals 2026 -->
-        <div class="timeline-achievement">
+        <div class="timeline-achievement" data-kind="team" data-rank="98">
 
             <div class="timeline-node"></div>
 
@@ -1080,7 +1088,7 @@
 
 
         <!-- 0xV01D -->
-        <div class="timeline-achievement">
+        <div class="timeline-achievement" data-kind="team" data-rank="120">
 
             <div class="timeline-node"></div>
 
@@ -1126,7 +1134,7 @@
 
 
         <!-- BrunnerCTF -->
-        <div class="timeline-achievement">
+        <div class="timeline-achievement" data-kind="team" data-rank="243">
 
             <div class="timeline-node"></div>
 
@@ -1163,7 +1171,7 @@
         </div>
 
  <!-- Junior.Crypt.2026 CTF -->
-        <div class="timeline-achievement">
+        <div class="timeline-achievement" data-kind="team" data-rank="271">
 
             <div class="timeline-node"></div>
 
@@ -1199,7 +1207,7 @@
 
         </div>
         <!-- Pre Security -->
-        <div class="timeline-achievement">
+        <div class="timeline-achievement" data-kind="training" data-rank="0">
 
             <div class="timeline-node"></div>
 
@@ -1244,7 +1252,7 @@
         </div>
 
         <!-- Cyber Security 101 -->
-        <div class="timeline-achievement">
+        <div class="timeline-achievement" data-kind="training" data-rank="0">
 
             <div class="timeline-node"></div>
 
@@ -1281,7 +1289,7 @@
 
 
         <!-- Advent of Cyber -->
-        <div class="timeline-achievement">
+        <div class="timeline-achievement" data-kind="training" data-rank="0">
 
             <div class="timeline-node"></div>
 
@@ -1739,6 +1747,12 @@
         CTF Writeups & Blog
     </h2>
 
+    <div class="search-box">
+        <label for="writeup-search" class="search-label">grep -i</label>
+        <input type="search" id="writeup-search" placeholder="search writeups (e.g. forensics, web, brunner)" autocomplete="off">
+        <span id="writeup-count" class="search-count" aria-live="polite"></span>
+    </div>
+
     <div class="cards">
 
         <!-- Web Security -->
@@ -1978,7 +1992,8 @@
 
     </div>
 
-</section>
+<p id="writeup-empty" class="no-results" hidden>&gt; no writeups match your search.</p>
+    </section>
 
     <!-- =========================
      PROFILES & PLATFORMS
