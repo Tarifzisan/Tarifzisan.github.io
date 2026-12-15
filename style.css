@@ -1615,3 +1615,166 @@ img { max-width: 100%; height: auto; }
     .search-label { display: none; }
     .filter-btn { padding: 7px 14px; }
 }
+
+
+/* -------------------- THEME TOGGLE -------------------- */
+.theme-toggle {
+    margin-left: 16px;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel);
+    color: var(--green);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.theme-toggle:hover {
+    border-color: var(--green);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+/* -------------------- LIGHT THEME -------------------- */
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f4f7f5;
+    --panel: rgba(255, 255, 255, 0.92);
+    --panel-strong: #ffffff;
+    --green: #00794a;
+    --green-dim: #8cc7ad;
+    --cyan: #00718a;
+    --text: #17211d;
+    --muted: #54655e;
+    --border: #b9d3c7;
+}
+
+/* light theme: hard-coded dark surfaces and light text from the terminal design */
+:root[data-theme="light"] * { text-shadow: none !important; }
+
+:root[data-theme="light"] body::before {
+    background-image:
+        radial-gradient(circle, rgba(0,121,74,.18) 1px, transparent 1.5px),
+        linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px);
+}
+
+:root[data-theme="light"] body::after {
+    background:
+        radial-gradient(circle at 18% 20%, rgba(0,160,100,.10), transparent 22%),
+        radial-gradient(circle at 82% 55%, rgba(0,160,100,.07), transparent 25%);
+}
+
+:root[data-theme="light"] nav { background: rgba(244,247,245,.92); }
+
+/* surfaces */
+:root[data-theme="light"] .education-card,
+:root[data-theme="light"] .experience-card,
+:root[data-theme="light"] .featured-achievement,
+:root[data-theme="light"] .timeline-content,
+:root[data-theme="light"] .profile-card,
+:root[data-theme="light"] .contact-form-box,
+:root[data-theme="light"] .terminal-header,
+:root[data-theme="light"] .hero-tags span,
+:root[data-theme="light"] .skill-list span,
+:root[data-theme="light"] .about-tags span,
+:root[data-theme="light"] .achievement-actions a,
+:root[data-theme="light"] .timeline-action a,
+:root[data-theme="light"] .contact-btn,
+:root[data-theme="light"] .form-group input,
+:root[data-theme="light"] .form-group textarea,
+:root[data-theme="light"] .gallery-item,
+:root[data-theme="light"] .certificate-card img,
+:root[data-theme="light"] .experience-node,
+:root[data-theme="light"] footer {
+    background: var(--panel-strong);
+}
+
+:root[data-theme="light"] .terminal-header { background: #e4ece8; }
+:root[data-theme="light"] .contact-btn.primary { background: #00ff9d; }
+:root[data-theme="light"] .contact-btn.primary:hover { background: #66ffc1; }
+:root[data-theme="light"] .experience-card::before,
+:root[data-theme="light"] .featured-achievement::after { background: none; }
+
+/* strong text */
+:root[data-theme="light"] .section-title,
+:root[data-theme="light"] .about-title,
+:root[data-theme="light"] .education-item h3,
+:root[data-theme="light"] .experience-header h3,
+:root[data-theme="light"] .skill-category h3,
+:root[data-theme="light"] .featured-achievement h4,
+:root[data-theme="light"] .timeline-info h3,
+:root[data-theme="light"] .card h3,
+:root[data-theme="light"] .certificate-info h3,
+:root[data-theme="light"] .profile-card h3,
+:root[data-theme="light"] .contact-title,
+:root[data-theme="light"] .contact-btn,
+:root[data-theme="light"] .form-group input,
+:root[data-theme="light"] .form-group textarea,
+:root[data-theme="light"] .white {
+    color: var(--text);
+}
+
+/* body text */
+:root[data-theme="light"] .about-content p,
+:root[data-theme="light"] .about-content .about-highlight,
+:root[data-theme="light"] .contact-description,
+:root[data-theme="light"] .community-links a,
+:root[data-theme="light"] .terminal-body {
+    color: #34443d;
+}
+
+/* muted text */
+:root[data-theme="light"] .nav-links a,
+:root[data-theme="light"] .hero h2,
+:root[data-theme="light"] .intro,
+:root[data-theme="light"] .hero-socials a,
+:root[data-theme="light"] .about-terminal,
+:root[data-theme="light"] .about-tags span,
+:root[data-theme="light"] .education-label,
+:root[data-theme="light"] .education-degree,
+:root[data-theme="light"] .experience-date,
+:root[data-theme="light"] .stat-card p,
+:root[data-theme="light"] .skill-list span,
+:root[data-theme="light"] .achievement-year,
+:root[data-theme="light"] .featured-achievement p,
+:root[data-theme="light"] .achievement-actions a,
+:root[data-theme="light"] .timeline-action a,
+:root[data-theme="light"] .timeline-info p,
+:root[data-theme="light"] .card p,
+:root[data-theme="light"] .certificate-info p,
+:root[data-theme="light"] .profiles-terminal,
+:root[data-theme="light"] .profile-user,
+:root[data-theme="light"] .profile-link,
+:root[data-theme="light"] .community-heading,
+:root[data-theme="light"] .form-group label,
+:root[data-theme="light"] footer {
+    color: var(--muted);
+}
+
+:root[data-theme="light"] .nav-links a:hover,
+:root[data-theme="light"] .hero-socials a:hover,
+:root[data-theme="light"] .achievement-actions a:hover,
+:root[data-theme="light"] .timeline-action a:hover,
+:root[data-theme="light"] .profile-link:hover { color: var(--green); }
+
+:root[data-theme="light"] .form-group input::placeholder,
+:root[data-theme="light"] .form-group textarea::placeholder { color: #8a9a93; }
+
+/* buttons on the (darker) green fill */
+:root[data-theme="light"] .btn,
+:root[data-theme="light"] .btn.secondary:hover { color: #fff; }
+:root[data-theme="light"] .contact-email:hover { color: #00a566; }
+
+:root[data-theme="light"] .btn.secondary { color: var(--green); }
+:root[data-theme="light"] .btn.secondary:hover { color: #fff; }
