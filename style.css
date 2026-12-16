@@ -1930,3 +1930,102 @@ textarea:focus-visible {
         scroll-behavior: auto !important;
     }
 }
+
+/* -------------------- GALLERY: full images (masonry) + LIGHTBOX -------------------- */
+.gallery-grid {
+    display: block;
+    column-width: 280px;
+    column-gap: 25px;
+}
+
+.gallery-item {
+    display: block;
+    height: auto;
+    margin: 0 0 25px;
+    break-inside: avoid;
+}
+
+.gallery-link {
+    display: block;
+    cursor: zoom-in;
+}
+
+.gallery-item img {
+    height: auto;
+    object-fit: initial;
+}
+
+.gallery-link:focus-visible { outline-offset: -4px; }
+
+html.lb-open { overflow: hidden; }
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 72px;
+    background: rgba(0, 0, 0, 0.92);
+}
+
+.lb-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.lb-img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 150px);
+    max-height: calc(100dvh - 150px);
+    width: auto;
+    height: auto;
+    border: 1px solid #1d3028;
+    border-radius: 6px;
+}
+
+.lb-caption {
+    color: #c8d2ce;
+    font-size: 14px;
+    text-align: center;
+}
+
+.lb-count { color: #8c9692; margin-left: 8px; }
+
+.lb-btn {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    background: rgba(10, 18, 15, 0.85);
+    color: #00ff88;
+    border: 1px solid #174f3b;
+    border-radius: 50%;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.lb-btn:hover { border-color: #00ff88; background: rgba(0, 255, 136, 0.12); }
+.lb-btn:focus-visible { outline: 2px solid #19d3ff; outline-offset: 2px; }
+
+.lb-close { top: 14px; right: 14px; }
+.lb-prev  { left: 14px;  top: 50%; transform: translateY(-50%); }
+.lb-next  { right: 14px; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 600px) {
+    .lightbox { padding: 56px 12px 70px; }
+    .lb-prev, .lb-next { top: auto; bottom: 12px; transform: none; }
+    .lb-prev { left: calc(50% - 56px); }
+    .lb-next { right: calc(50% - 56px); }
+}
