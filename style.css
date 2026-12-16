@@ -78,8 +78,11 @@ section, .hero, .about-layout, .contact-container,
 body::before {
     content: "";
     position: fixed;
-    inset: 0;
+    /* oversized by one pattern period (144px = lcm of 18px and 48px tiles) so the
+       layer can slide with transform, which is composited, instead of repainting */
+    inset: -144px 0 0 -144px;
     z-index: 0;
+    will-change: transform;
     pointer-events: none;
     background-image:
         radial-gradient(circle, rgba(0,255,136,.22) 1px, transparent 1.5px),
@@ -87,7 +90,7 @@ body::before {
         linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
     background-size: 18px 18px, 48px 48px, 48px 48px;
     opacity: .5;
-    animation: backgroundMove 18s linear infinite;
+    animation: backgroundMove 54s linear infinite;
 }
 
 body::after {
@@ -100,13 +103,12 @@ body::after {
         radial-gradient(circle at 18% 20%, rgba(0,255,136,.11), transparent 22%),
         radial-gradient(circle at 82% 55%, rgba(0,255,136,.07), transparent 25%),
         repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.015) 4px);
+    will-change: opacity;
     animation: ambientGlow 12s ease-in-out infinite alternate;
 }
 
 @keyframes backgroundMove {
-    to {
-        background-position: 36px 36px, 48px 48px, 48px 48px;
-    }
+    to { transform: translate3d(144px, 144px, 0); }
 }
 
 @keyframes ambientGlow {
