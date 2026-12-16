@@ -2029,3 +2029,15 @@ html.lb-open { overflow: hidden; }
     .lb-prev { left: calc(50% - 56px); }
     .lb-next { right: calc(50% - 56px); }
 }
+
+/* -------------------- GALLERY CAPTIONS -------------------- */
+.gallery-link { overflow: hidden; }
+
+.gallery-caption {
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+}

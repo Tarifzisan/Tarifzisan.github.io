@@ -133,11 +133,15 @@
     return im ? im.getAttribute("alt") || "" : "";
   }
 
+  function captionOf(i) {
+    return links[i].getAttribute("data-caption") || altOf(i);
+  }
+
   function show(i) {
     current = (i + links.length) % links.length;
     img.src = links[current].getAttribute("href");
     img.alt = altOf(current);
-    text.textContent = altOf(current);
+    text.textContent = captionOf(current);
     count.textContent = (current + 1) + " / " + links.length;
     // warm the cache for the neighbours so next/prev feel instant
     [current - 1, current + 1].forEach(function (n) {
