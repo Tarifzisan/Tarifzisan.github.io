@@ -62,6 +62,7 @@
          <a href="#about"><span class="green">. /</span>About</a>
         <a href="#experience"><span class="green">. /</span>Experience</a>
         <a href="#skills"><span class="green">. /</span>Skills</a>
+        <a href="#projects"><span class="green">. /</span>Projects</a>
         <a href="#ctf"><span class="green">. /</span>CTF</a>
        <a href="#certificates"><span class="green">. /</span>Certificates</a>
        <a href="#gallery"><span class="green">. /</span>Gallery</a>
@@ -738,6 +739,85 @@
 <!-- =========================
      CTF ACHIEVEMENTS
 ========================= -->
+
+<section id="projects">
+
+        <div class="skills-terminal">
+            <span class="terminal-green">zisan@kali:~$</span>
+            <span>ls ~/projects</span>
+        </div>
+
+        <h2 class="section-title">
+            Projects
+        </h2>
+
+        <div class="project-grid">
+
+            <!-- PhishGuard -->
+            <article class="project-card project-featured">
+
+                <img
+                    class="project-image"
+                    src="assets/optimized/phishguard-home.webp"
+                    alt="PhishGuard home page: a form to check a link before opening it"
+                    width="1200" height="760"
+                    loading="lazy" decoding="async"
+                >
+
+                <div class="project-body">
+                    <span class="project-label">Web App</span>
+                    <h3>PhishGuard</h3>
+                    <p>
+                        A Flask web app that checks a link for phishing warning signs
+                        <em>without ever opening the page behind it</em>, then produces a
+                        readable report with a risk score, the evidence behind it and a
+                        downloadable PDF.
+                    </p>
+                    <ul class="project-points">
+                        <li>Checks link structure, keywords, brand look-alikes, domain age (RDAP), DNS and the TLS certificate</li>
+                        <li>Optional VirusTotal lookup, with parallel queries so a scan takes as long as the slowest one</li>
+                        <li>Privacy and hardening built in: SSRF guard, rate limiting, strict CSP, no links stored</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>Python</span><span>Flask</span><span>DNS</span><span>TLS</span><span>RDAP</span><span>ReportLab</span><span>pytest</span>
+                    </div>
+                    <div class="achievement-actions">
+                        <a href="https://phishguard-qvik.onrender.com" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                        <a href="https://github.com/Tarifzisan/PhishGuard" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- Ransomware research -->
+            <article class="project-card">
+
+                <div class="project-body">
+                    <span class="project-label">Research</span>
+                    <h3>Behavior-Based Early Ransomware Detection</h3>
+                    <p>
+                        A research-inspired overview of a framework that combines
+                        kernel-level behavior analysis with crypto-anomaly filtering to
+                        spot ransomware in its early stages, before significant data loss.
+                    </p>
+                    <ul class="project-points">
+                        <li>Monitors file, process and access events instead of relying on signatures</li>
+                        <li>Uses entropy and burst-write patterns to separate encryption from normal activity</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>Malware Analysis</span><span>Behavioral Detection</span><span>Research</span>
+                    </div>
+                    <div class="achievement-actions">
+                        <a href="https://medium.com/@jisantarif55/behavior-based-early-ransomware-detection-combining-kernel-level-behavior-analysis-with-87d8176a680c" target="_blank" rel="noopener noreferrer">Article ↗</a>
+                        <a href="https://github.com/Tarifzisan/behavior-based-early-ransomware-detection" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </div>
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
 
 <section id="ctf">
      <div class="ctf-terminal">
