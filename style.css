@@ -2219,3 +2219,109 @@ html.lb-open { overflow: hidden; }
 }
 
 .hero { min-height: min(84vh, 860px); }
+
+/* =====================================================================
+   CTF TIMELINE v2: event name first, rank as a badge, actions last
+   ===================================================================== */
+.timeline-content {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px 22px;
+    min-height: 0;
+    padding: 18px 24px;
+}
+
+.timeline-info h3 { font-size: 18px; }
+
+.timeline-place {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 108px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.15;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.rank-num {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--cyan);
+}
+
+.rank-label,
+.rank-sub {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.rank-sub { margin-top: 3px; }
+
+/* Top-100 finishes get the accent colour, the same set the "Top 100" filter shows */
+.timeline-place.rank-top { border-color: var(--green); }
+.timeline-place.rank-top .rank-num { color: var(--green); }
+
+.timeline-place.status-done {
+    flex-direction: row;
+    gap: 6px;
+    color: var(--green);
+    font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+    .timeline-content { grid-template-columns: minmax(0, 1fr) auto; }
+    .timeline-action  { grid-column: 1 / -1; justify-content: flex-start; }
+}
+
+@media (max-width: 768px) {
+    .timeline-content {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px 14px;
+        padding: 16px 18px;
+    }
+    .timeline-place { min-width: 80px; padding: 6px 8px; }
+    .rank-num { font-size: 18px; }
+    .timeline-action { grid-column: 1 / -1; margin-top: 2px; }
+}
+
+/* certificates is now a short list of the items that are not repeated in the CTF section */
+.certificate-grid { max-width: 1100px; }
+
+/* align the rank badges in one column: fixed badge column + fixed actions column */
+.timeline-content { grid-template-columns: minmax(0, 1fr) 112px 210px; }
+.timeline-place   { width: 112px; min-width: 0; }
+
+@media (max-width: 1000px) {
+    .timeline-content { grid-template-columns: minmax(0, 1fr) auto; }
+}
+@media (max-width: 768px) {
+    .timeline-place { width: 84px; }
+}
+
+/* featured cards: buttons sit under the text instead of floating over it */
+.featured-achievement {
+    display: flex;
+    flex-direction: column;
+}
+.featured-achievement .achievement-actions {
+    position: static;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.timeline-content { grid-template-columns: minmax(0, 1fr) 112px 262px; }
+.timeline-action  { flex-wrap: nowrap; }
+.timeline-action a { white-space: nowrap; }
+.rank-sub { font-size: 10px; letter-spacing: 0.5px; white-space: nowrap; }
+
+@media (max-width: 1000px) {
+    .timeline-content { grid-template-columns: minmax(0, 1fr) auto; }
+    .timeline-action  { flex-wrap: wrap; }
+}
