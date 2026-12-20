@@ -2352,67 +2352,38 @@ html.lb-open { overflow: hidden; }
     .skill-category:first-child { grid-column: auto; }
 }
 
-.profile-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
+/* ---- Profiles: five cards, laid out so no card is left alone on its own row ---- */
+.profiles-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
-.profile-list li + li { border-top: 1px solid var(--border); }
-
-.profile-row {
-    display: grid;
-    grid-template-columns: 150px minmax(0, 1fr) 140px 24px;
-    align-items: center;
-    gap: 6px 20px;
-    padding: 16px 22px;
-    color: inherit;
-    transition: background 0.2s;
+@media (max-width: 1099px) {
+    .profiles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-a.profile-row:hover,
-a.profile-row:focus-visible {
-    background: color-mix(in srgb, var(--green) 8%, transparent);
+@media (max-width: 699px) {
+    .profiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .profile-card:last-child { grid-column: 1 / -1; }
 }
 
-a.profile-row:focus-visible { outline-offset: -3px; }
-
-.pr-name {
-    font-weight: bold;
-    color: var(--text);
+@media (max-width: 420px) {
+    .profiles-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-.pr-stat {
-    min-width: 0;
-    font-size: 13px;
-    color: var(--green);
-    overflow-wrap: anywhere;
+/* ---- Certificates: four cards as a 2 x 2 grid with large, readable previews ---- */
+.certificate-grid {
+    max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.pr-user {
-    font-size: 13px;
-    color: var(--muted);
+@media (max-width: 799px) {
+    .certificate-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-.pr-go {
-    text-align: right;
-    color: var(--muted);
-    transition: color 0.2s, transform 0.2s;
-}
+/* profile cards: keep the "View Profile" buttons on one line across cards */
+.profile-card { display: flex; flex-direction: column; }
+.profile-user { margin-bottom: 14px; }
+.profile-link { margin-top: auto; align-self: flex-start; }
 
-a.profile-row:hover .pr-go { color: var(--green); transform: translate(2px, -2px); }
-
-@media (max-width: 720px) {
-    .profile-row {
-        grid-template-columns: minmax(0, 1fr) 24px;
-        padding: 14px 16px;
-    }
-    .pr-name { grid-column: 1; }
-    .pr-go   { grid-column: 2; grid-row: 1; }
-    .pr-stat, .pr-user { grid-column: 1 / -1; }
-    .pr-user:empty { display: none; }
-}
+/* profile cards: reserve two lines for the stat so handles and buttons line up across all five */
+.profile-stat { min-height: 3em; }
