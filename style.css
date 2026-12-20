@@ -2325,3 +2325,94 @@ html.lb-open { overflow: hidden; }
     .timeline-content { grid-template-columns: minmax(0, 1fr) auto; }
     .timeline-action  { flex-wrap: wrap; }
 }
+
+/* =====================================================================
+   SKILLS (3 cards) + PROFILES (ls-style list)
+   ===================================================================== */
+.skills-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 22px;
+}
+
+/* big card on the left, the two shorter ones stacked on the right */
+.skill-category:first-child { grid-row: span 2; }
+
+.skill-category { padding: 24px; }
+.skill-category-header { margin-bottom: 16px; }
+.skill-category h3 { font-size: 18px; }
+
+@media (max-width: 999px) {
+    .skills-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skill-category:first-child { grid-column: 1 / -1; grid-row: auto; }
+}
+
+@media (max-width: 699px) {
+    .skills-container { grid-template-columns: minmax(0, 1fr); }
+    .skill-category:first-child { grid-column: auto; }
+}
+
+.profile-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.profile-list li + li { border-top: 1px solid var(--border); }
+
+.profile-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) 140px 24px;
+    align-items: center;
+    gap: 6px 20px;
+    padding: 16px 22px;
+    color: inherit;
+    transition: background 0.2s;
+}
+
+a.profile-row:hover,
+a.profile-row:focus-visible {
+    background: color-mix(in srgb, var(--green) 8%, transparent);
+}
+
+a.profile-row:focus-visible { outline-offset: -3px; }
+
+.pr-name {
+    font-weight: bold;
+    color: var(--text);
+}
+
+.pr-stat {
+    min-width: 0;
+    font-size: 13px;
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
+.pr-user {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.pr-go {
+    text-align: right;
+    color: var(--muted);
+    transition: color 0.2s, transform 0.2s;
+}
+
+a.profile-row:hover .pr-go { color: var(--green); transform: translate(2px, -2px); }
+
+@media (max-width: 720px) {
+    .profile-row {
+        grid-template-columns: minmax(0, 1fr) 24px;
+        padding: 14px 16px;
+    }
+    .pr-name { grid-column: 1; }
+    .pr-go   { grid-column: 2; grid-row: 1; }
+    .pr-stat, .pr-user { grid-column: 1 / -1; }
+    .pr-user:empty { display: none; }
+}
