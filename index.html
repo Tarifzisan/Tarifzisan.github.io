@@ -58,7 +58,7 @@
             !>TZ
         </div>
 
-        <div class="nav-links">
+        <div class="nav-links" id="nav-links">
 
          <a href="#about"><span class="green">. /</span>About</a>
         <a href="#experience"><span class="green">. /</span>Experience</a>
@@ -71,6 +71,10 @@
        <a href="#contact"><span class="green">. /</span>Contact</a>
 
         </div>
+
+        <button type="button" class="nav-menu" id="nav-menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+        </button>
 
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">☀</button>
 
@@ -106,17 +110,36 @@
             
             <div class="buttons">
 
-                <a href="#ctf" class="btn">
-                    View Achievements
+                <a href="assets/certificates/Tarif_Bin_Belal_Zisan_CV.pdf" class="btn" download>
+                    Download CV ↓
                 </a>
 
-                <a href="#writeups" class="btn secondary">
-                    View Writeups
+                <a href="#contact" class="btn secondary">
+                    Get in touch
                 </a>
 
             </div>
 
-
+            <ul class="hero-highlights" aria-label="Highlights">
+                <li>
+                    <a href="#ctf">
+                        <span class="hl-key">2×</span>
+                        <span class="hl-text">CTF 2nd Runner-up <small>BUP CoPC · SMUCT</small></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#ctf">
+                        <span class="hl-key">#8</span>
+                        <span class="hl-text">Global rank <small>BCS CTF 2026</small></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#profiles">
+                        <span class="hl-key">1%</span>
+                        <span class="hl-text">TryHackMe top <small>200+ rooms</small></span>
+                    </a>
+                </li>
+            </ul>
             <div class="hero-socials">
 
                 <a
@@ -138,6 +161,10 @@
                     target="_blank"
                 >
                     Medium ↗
+                </a>
+
+                <a href="#writeups">
+                    Writeups →
                 </a>
 
             </div>
@@ -1944,7 +1971,7 @@
             </h3>
 
             <p>
-              🧑‍💻Hacker Holidays 2026 is a free, 14-day story-driven cybersecurity and CTF (Capture the Flag) event hosted on the TryHackMe.
+              Hacker Holidays 2026 is a free, 14-day story-driven cybersecurity and CTF (Capture the Flag) event hosted on the TryHackMe.
             </p>
 
             <a
@@ -1992,7 +2019,7 @@
             </h3>
 
             <p>
-                🤖BCS CTF 2026 was a 48-hour online cybersecurity
+                BCS CTF 2026 was a 48-hour online cybersecurity
                 Capture The Flag competition held from
                 September 25–27, 2026.
             </p>
