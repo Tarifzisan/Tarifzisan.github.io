@@ -260,7 +260,7 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var coarse = window.matchMedia("(pointer: coarse)").matches;
-  var COLORS = ["#0a7d4a", "#00c46a", "#00ff88", "#e2fff1"];   // dark -> light
+  var COLORS = ["#2f2dd8", "#615fff", "#9a99ff", "#e8e8ff"];   // dark -> light
 
   var map = null, P = null;
   var W = 0, H = 0, dpr = 1;
