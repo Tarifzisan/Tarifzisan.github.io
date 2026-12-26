@@ -8,7 +8,7 @@
     <title>Tarif Bin Belal | Cybersecurity Portfolio</title>
     <meta name="description" content="Tarif Bin Belal - CSE student at MIST, CTF player (Team MIST_Zer0Trust) and cybersecurity enthusiast. CTF achievements, writeups, certificates and projects.">
     <meta name="author" content="Tarif Bin Belal">
-    <meta name="theme-color" content="#070b0a">
+    <meta name="theme-color" content="#0b1424">
     <link rel="canonical" href="https://tarifzisangithubio.vercel.app/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="theme.js"></script>
@@ -182,13 +182,24 @@
 
             </div>
 
-            <img
-                class="hero-photo"
-                src="assets/optimized/profile.webp"
-                alt="Portrait of Tarif Bin Belal in a black suit and tie"
-                width="720" height="900"
-                fetchpriority="high" decoding="async"
-            >
+            <div class="hero-photo-wrap">
+
+                <img
+                    class="hero-photo"
+                    src="assets/optimized/profile.webp"
+                    alt="Portrait of Tarif Bin Belal in a black suit and tie"
+                    width="720" height="900"
+                    fetchpriority="high" decoding="async"
+                >
+
+                <canvas class="hero-particles" aria-hidden="true" data-map="assets/optimized/profile-particles.webp"></canvas>
+
+                <div class="view-toggle" role="group" aria-label="Portrait style">
+                    <button type="button" data-view="photo" aria-pressed="true">Photo</button>
+                    <button type="button" data-view="particles" aria-pressed="false">Particles</button>
+                </div>
+
+            </div>
 
             <div class="terminal-body">
 
