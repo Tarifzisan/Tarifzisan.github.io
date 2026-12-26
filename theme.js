@@ -13,7 +13,7 @@
   function apply(theme) {
     root.setAttribute("data-theme", theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f4f6fc" : "#0b1424");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f4f7f5" : "#070b0a");
     var btn = document.getElementById("theme-toggle");
     if (btn) {
       btn.textContent = theme === "light" ? "☾" : "☀";
