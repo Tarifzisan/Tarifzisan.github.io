@@ -297,19 +297,23 @@ nav {
 .terminal-header {
     display: flex;
     align-items: center;
-    gap: 7px;
-    height: 35px;
-    padding-left: 15px;
-    background: rgba(20,28,25,.95);
+    gap: 8px;
+    height: 40px;
+    padding-left: 16px;
+    background: #11151a;
     border-bottom: 1px solid #25332e;
 }
 
+/* traffic-light dots: red, amber, green */
 .terminal-header span {
-    width: 10px;
-    height: 10px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
-    background: #444;
+    background: #ce3356;
 }
+
+.terminal-header span:nth-child(2) { background: #cca309; }
+.terminal-header span:nth-child(3) { background: #06ce82; }
 
 .terminal-body {
     max-width: 100%;
@@ -2441,10 +2445,11 @@ html.lb-open { overflow: hidden; }
    HERO PORTRAIT (terminal-window frame)
    ===================================================================== */
 .terminal-header .win-title {
-    margin-left: 10px;
+    margin-left: 12px;
     font-style: normal;
-    font-size: 12px;
-    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.2px;
+    color: #7f8e86;
 }
 
 .hero-photo {
@@ -2549,3 +2554,6 @@ html.lb-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .hero-photo-wrap .hero-photo, .hero-particles { transition: none; }
 }
+
+/* light theme: the window title needs a darker grey on the light header bar */
+:root[data-theme="light"] .terminal-header .win-title { color: var(--muted); }
