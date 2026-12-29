@@ -290,10 +290,11 @@ nav {
     width: 100%;
     min-width: 0;
     overflow: hidden;
-    background: var(--panel-strong);
-    border: 1px solid #263b33;
-    border-radius: 8px;
-    box-shadow: 0 0 30px rgba(0,255,136,0.03);
+    background: transparent;
+    /* only the title bar is framed: no left, right or bottom border, no box behind the portrait */
+    border: 0;
+    border-top: 1px solid #263b33;
+    border-radius: 8px 8px 0 0;
 }
 
 .terminal-header {
@@ -2369,8 +2370,7 @@ html.lb-open { overflow: hidden; }
 .hero-photo-wrap {
     position: relative;
     overflow: hidden;
-    border-bottom: 1px solid var(--border);
-    background: linear-gradient(180deg, #0c1512 0%, #070b0a 55%, #050807 100%);
+    background: transparent;           /* the dots float on the page background */
 }
 
 .hero-photo-wrap .hero-photo {
@@ -2383,6 +2383,9 @@ html.lb-open { overflow: hidden; }
     inset: 0;
     width: 100%;
     height: 100%;
+    /* the dots fade out at the bottom instead of ending in a hard edge */
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
     opacity: 0;
     pointer-events: none;
     touch-action: pan-y;
@@ -2720,8 +2723,7 @@ html.shell-open { overflow: hidden; }
 }
 
 :root[data-theme="indigo"] .hero-terminal-box {
-    border: 1px solid #222a3f;
-    box-shadow: 0 0 30px rgba(97, 95, 255, 0.03);
+    border-top: 1px solid #222a3f;
 }
 
 :root[data-theme="indigo"] .terminal-header {
@@ -3212,10 +3214,6 @@ html.shell-open { overflow: hidden; }
     background: #0c0e15;
 }
 
-:root[data-theme="indigo"] .hero-photo-wrap {
-    background: linear-gradient(180deg, #0c0e15 0%, #06080c 55%, #050608 100%);
-}
-
 :root[data-theme="indigo"] .view-toggle {
     background: rgba(5, 6, 9, 0.88);
     border: 1px solid #1d2640;
@@ -3269,7 +3267,6 @@ html.shell-open { overflow: hidden; }
 /* indigo extras that a colour swap cannot express */
 :root[data-theme="indigo"] nav { background: rgba(9, 16, 32, 0.88); }
 :root[data-theme="indigo"] footer { background: rgba(7, 12, 24, 0.85); }
-:root[data-theme="indigo"] .hero-photo-wrap { background: linear-gradient(180deg, #121831 0%, #0b1424 55%, #08131e 100%); }
 
 @keyframes statusPulseIndigo {
     0%, 100% { opacity: 1; box-shadow: 0 0 5px rgba(97, 95, 255, 0.25); }
