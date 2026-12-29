@@ -2452,6 +2452,183 @@ html.lb-open { overflow: hidden; }
 }
 
 /* =====================================================================
+   INTERACTIVE TERMINAL  ("Talk to my terminal" + Ctrl K overlay)
+   ===================================================================== */
+.shell-terminal {
+    margin-bottom: 18px;
+    color: #7c8984;
+    font-size: 14px;
+}
+
+.shell-terminal span { color: var(--green); font-weight: bold; }
+
+.shell-intro {
+    max-width: 720px;
+    margin: -6px 0 28px;
+    font-family: var(--font-sans);
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.cmd-chip {
+    padding: 0 2px;
+    font: inherit;
+    font-weight: bold;
+    color: var(--green);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px dashed currentColor;
+    cursor: pointer;
+}
+
+.cmd-chip:hover { background: rgba(0, 255, 136, 0.10); }
+
+.shell-intro kbd {
+    padding: 1px 7px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--cyan);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+}
+
+.shell {
+    display: flex;
+    flex-direction: column;
+    height: 470px;
+    overflow: hidden;
+    background: var(--panel-strong);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: border-color 0.2s;
+}
+
+.shell:focus-within {
+    border-color: var(--green);
+    box-shadow: 0 0 0 1px var(--green);       /* the whole window shows focus, so the field itself needs no ring */
+}
+
+.shell .shell-input:focus-visible { outline: 0; }
+
+.shell .terminal-header { flex: none; }
+
+.shell-out {
+    flex: 1;
+    min-height: 0;
+    padding: 18px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: 14px;
+    line-height: 1.65;
+    cursor: text;
+}
+
+.shell-line {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--text);
+}
+
+.shell-line.is-gap { height: 0.8em; }
+
+.sh-ok   { color: var(--green); font-weight: bold; }
+.sh-dim  { color: var(--muted); }
+.sh-key  { color: var(--cyan); }
+.sh-err  { color: #ff6b7a; }
+.sh-bold { font-weight: bold; }
+
+.shell-line a {
+    color: var(--cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.shell-line a:hover { color: var(--green); }
+
+.shell-row {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+}
+
+.shell-prompt {
+    flex: 0 1 auto;
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+.shell-input {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 0;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    outline: 0;
+    caret-color: var(--green);
+}
+
+.shell-out:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+
+/* Ctrl K overlay */
+.shell-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(2, 5, 4, 0.80);
+}
+
+.shell-overlay .shell {
+    width: min(920px, 100%);
+    height: min(580px, 86vh);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+}
+
+.shell-close {
+    margin-left: auto;
+    margin-right: 12px;
+    padding: 2px 9px;
+    font: inherit;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.shell-close:hover { color: var(--text); border-color: var(--border); }
+.shell-close:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+html.shell-open { overflow: hidden; }
+
+@media (max-width: 768px) {
+    .shell { height: 400px; }
+    .shell-out { padding: 14px; font-size: 13px; }
+    .shell-row { padding: 12px 14px; }
+    .shell-prompt { font-size: 13px; max-width: 52%; }
+    .shell-input { font-size: 16px; }       /* 16px stops iOS zooming into the field */
+    .shell-overlay { padding: 10px; }
+}
+
+/* =====================================================================
    INDIGO THEME  (navy #0b1424, indigo #615fff, lavender #c5c5ff)
    Generated from the green rules above: every rule whose colours differ
    is repeated here, scoped to :root[data-theme="indigo"].
@@ -3055,6 +3232,38 @@ html.lb-open { overflow: hidden; }
 
 :root[data-theme="indigo"] .view-toggle button:focus-visible {
     outline: 2px solid #c5c5ff;
+}
+
+:root[data-theme="indigo"] .shell-terminal {
+    color: #8f98b3;
+}
+
+:root[data-theme="indigo"] .shell-terminal span {
+    color: var(--green-text);
+}
+
+:root[data-theme="indigo"] .cmd-chip {
+    color: var(--green-text);
+}
+
+:root[data-theme="indigo"] .cmd-chip:hover {
+    background: rgba(97, 95, 255, 0.10);
+}
+
+:root[data-theme="indigo"] .sh-ok {
+    color: var(--green-text);
+}
+
+:root[data-theme="indigo"] .shell-line a:hover {
+    color: var(--green-text);
+}
+
+:root[data-theme="indigo"] .shell-prompt {
+    color: var(--green-text);
+}
+
+:root[data-theme="indigo"] .shell-overlay {
+    background: rgba(2, 3, 5, 0.80);
 }
 
 /* indigo extras that a colour swap cannot express */

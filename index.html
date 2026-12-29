@@ -2254,6 +2254,50 @@
 
 </section>
 
+<!-- ==================== INTERACTIVE TERMINAL ==================== -->
+
+<section id="terminal">
+
+    <div class="shell-terminal">
+        <span>zisan@kali:~$</span>  ./shell --interactive
+    </div>
+
+    <h2 class="section-title">
+        Talk to my terminal
+    </h2>
+
+    <p class="shell-intro">
+        Prefer the command line? Explore everything here. Try
+        <button type="button" class="cmd-chip" data-cmd="help">help</button>,
+        <button type="button" class="cmd-chip" data-cmd="ls projects">ls projects</button> or
+        <button type="button" class="cmd-chip" data-cmd="sudo hire-me">sudo hire-me</button>.
+        Press <kbd>Ctrl</kbd> <kbd>K</kbd> anywhere to open it as an overlay.
+    </p>
+
+    <div class="shell" data-shell>
+
+        <div class="terminal-header">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+            <em class="win-title">zisan@mist: ~</em>
+
+        </div>
+
+        <div class="shell-out" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0"></div>
+
+        <div class="shell-row">
+            <span class="shell-prompt" aria-hidden="true">zisan@mist:~$</span>
+            <input class="shell-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal command">
+        </div>
+
+    </div>
+
+</section>
+
+
 
 
 <!-- ==================== CONTACT ==================== -->
@@ -2409,6 +2453,7 @@
 
 
     <script src="script.js" defer></script>
+    <script src="terminal.js" defer></script>
 
 </body>
 
