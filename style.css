@@ -291,10 +291,8 @@ nav {
     min-width: 0;
     overflow: hidden;
     background: transparent;
-    /* only the title bar is framed: no left, right or bottom border, no box behind the portrait */
+    /* no window chrome at all: just the portrait and the profile text */
     border: 0;
-    border-top: 1px solid #263b33;
-    border-radius: 8px 8px 0 0;
 }
 
 .terminal-header {
@@ -2370,6 +2368,7 @@ html.lb-open { overflow: hidden; }
 .hero-photo-wrap {
     position: relative;
     overflow: hidden;
+    border-radius: 12px;               /* softens the corners of the photo in Photo mode */
     background: transparent;           /* the dots float on the page background */
 }
 
@@ -2720,10 +2719,6 @@ html.shell-open { overflow: hidden; }
 
 :root[data-theme="indigo"] .hero-socials a:hover {
     color: var(--green-text);
-}
-
-:root[data-theme="indigo"] .hero-terminal-box {
-    border-top: 1px solid #222a3f;
 }
 
 :root[data-theme="indigo"] .terminal-header {
