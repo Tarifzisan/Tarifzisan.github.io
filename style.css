@@ -327,14 +327,6 @@ nav {
 }
 
 .terminal-body p { margin: 0; }
-
-/* the profile.txt block under the portrait keeps its own frame */
-.hero-terminal-box .terminal-body {
-    margin-top: 14px;
-    background: var(--panel-strong);
-    border: 1px solid #263b33;
-    border-radius: 8px;
-}
 .green, .online { color: var(--green); }
 .white { color: #eee; }
 .online { text-shadow: none; }
@@ -2732,10 +2724,6 @@ html.shell-open { overflow: hidden; }
 :root[data-theme="indigo"] .terminal-header {
     background: #0f121c;
     border-bottom: 1px solid #1f2639;
-}
-
-:root[data-theme="indigo"] .hero-terminal-box .terminal-body {
-    border: 1px solid #222a3f;
 }
 
 :root[data-theme="indigo"] .green,
